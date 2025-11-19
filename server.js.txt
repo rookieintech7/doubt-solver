@@ -1,0 +1,57 @@
+import express from "express";
+import cors from "cors";
+import bodyParser from "body-parser";
+import OpenAI from "openai";
+
+const app = express();
+app.use(cors());
+app.use(bodyParser.json());
+
+const client = new OpenAI({
+    apiKey: process.env.OPENAI_API_KEY
+});
+
+// Solve endpoint
+app.post("/solve", async (req, res) => {
+    const { mode, question } = req.body;
+
+    const systemPrompt = `
+You are STUDYMASTER AI — a teaching agent that solves student doubts:
+
+1. Understand the question.
+2. Solve step-by-step with formulas.
+3. Explain the concept.
+4. Explain like I'm 12.
+5. Provide a summary.
+
+Modes:
+SOLVE = full solution.
+EXPLAIN = deep conceptual breakdown.
+EXAM = generate questions + answers.
+REVISION = summary + formula list + mistakes.
+    `;
+
+    const finalPrompt = `
+Mode: ${mode}
+Question: ${question}
+    `;
+
+    try {
+        const completion = await client.chat.completions.create({
+            model: "gpt-4.1",
+            messages: [
+                { role: "system", content: systemPrompt },
+                { role: "user", content: finalPrompt }
+            ]
+        });
+
+        res.json({ answer: completion.choices[0].message.content });
+    } catch (error) {
+        console.log(error);
+        res.json({ answer: "Error: " + error.message });
+    }
+});
+
+app.listen(3000, () => {
+    console.log("Server running on port 3000");
+});

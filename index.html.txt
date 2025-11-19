@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>StudyMaster – AI Doubt Solver</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>📚 StudyMaster AI</h1>
+        <p>Your instant doubt-solving assistant.</p>
+
+        <select id="mode">
+            <option value="SOLVE">Solve Mode</option>
+            <option value="EXPLAIN">Explain Mode</option>
+            <option value="EXAM">Exam Mode</option>
+            <option value="REVISION">Revision Mode</option>
+        </select>
+
+        <textarea id="question" placeholder="Paste your question here..."></textarea>
+
+        <button onclick="sendQuestion()">Solve Doubt</button>
+
+        <div id="output" class="output"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
